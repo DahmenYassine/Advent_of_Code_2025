@@ -2,13 +2,14 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.Scanner;
+import java.util.List;
 
 public class Day4 {
     public String Path="C:\\Users\\Yassine\\IdeaProjects\\Advent of Code 2025\\src\\Day4.txt";
     public int[] size=getArraySize(Path);
     void main() throws FileNotFoundException {
         partOne();
-        //partTwo();
+        partTwo();
     }
     void PrintLayout(char[][] grid) {
         for (int i = 0; i < grid.length; i++) {
@@ -71,6 +72,42 @@ public class Day4 {
                 }
             }
             System.out.println("Final tally:"+num);
+        }
+        catch (Exception e){
+            System.out.println(e);
+        }
+    }
+    void partTwo() throws FileNotFoundException {
+        int count=0;
+        char[][] grid = new char[size[1]][size[0]];
+        try (Scanner scanner = new Scanner(new File(Path))) {
+            int i=0;
+            while (scanner.hasNextLine()) {
+                String line = scanner.nextLine();
+                for (int j = 0; j < line.length(); j++) {
+                    grid[i][j]=line.charAt(j);
+                }
+                i+=1;
+            }
+            int num;
+            List<int[]> listOfArrays = new ArrayList<>();
+            do{
+                num=0;
+                for (i = 0; i < size[0]; i++) {
+                    for (int j = 0; j < size[1]; j++) {
+                        if(grid[i][j]=='@' && numberOfNeighbors(grid,size,i,j)<4){
+                            num+=1;
+                            listOfArrays.add(new int[]{i, j});
+                        }
+                    }
+                }
+                for (int[] elem:listOfArrays) {
+                    grid[elem[0]][elem[1]]='X';
+                }
+                System.out.println("Rolls removed:"+num);
+                count+=num;
+            }while(num!=0);
+            System.out.println(count);
         }
         catch (Exception e){
             System.out.println(e);
