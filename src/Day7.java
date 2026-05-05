@@ -12,8 +12,8 @@ public class Day7 {
     int cnt=0;
     List<int[]> beams=new ArrayList<>();
     void main(){
-        partOne();
-        //partTwo();
+        //partOne();
+        partTwo();
     }
     boolean isFinalRowBeamed(){
         for (int i = 0; i < width; i++) {
@@ -23,10 +23,10 @@ public class Day7 {
         }
         return false;
     }
-    void printArray(){
-        for (int i = 0; i < height; i++) {
+    void printArray(char[][] grid){
+        for (int i = 0; i < grid.length; i++) {
             String ch="";
-            for (int j = 0; j < width; j++) {
+            for (int j = 0; j < grid[0].length; j++) {
 
                 ch+="["+grid[i][j]+"]";
 
@@ -61,36 +61,70 @@ public class Day7 {
         }
         return grid;
     }
-    void addBeam(int x,int y){
+    void addQuantumBeam(char[][] grid,int x,int y){
         if(x>=width || x<0 || y>=height){
             return;
         }
-        System.out.println("adding beams in x:"+x+",y:"+y);
-        printArray();
+        System.out.println("adding quantum beams for x:"+x+",y:"+y);
         grid[y][x]='|';
         beams.add(new int[]{y,x});
         if(y+1>=height){
             return;
         }
         if(grid[y+1][x]=='.'){
-            addBeam(x,y+1);
+            addQuantumBeam(grid,x,y+1);
         }
         else if (grid[y+1][x]=='^'){
             cnt+=1;
-            addBeam(x+1,y+1);
-            addBeam(x-1,y+1);
+            char[][] grid1=copyGrid(grid);
+            char[][] grid2=copyGrid(grid);
+            System.out.println("count:"+cnt);
+            addQuantumBeam(grid1,x+1,y+1);
+            addQuantumBeam(grid2,x-1,y+1);
+        }
+    }
+    char [][] copyGrid(char[][] original){
+        char[][] copy = new char[original.length][];
+        for (int i = 0; i < original.length; i++) {
+            copy[i] = original[i].clone();
+        }
+        return copy;
+    }
+    void addBeamBothSides(char[][] grid,int x,int y){
+        if(x>=width || x<0 || y>=height){
+            return;
+        }
+        System.out.println("adding beams in x:"+x+",y:"+y);
+        printArray(grid);
+        grid[y][x]='|';
+        beams.add(new int[]{y,x});
+        if(y+1>=height){
+            return;
+        }
+        if(grid[y+1][x]=='.'){
+            addBeamBothSides(grid,x,y+1);
+        }
+        else if (grid[y+1][x]=='^'){
+            cnt+=1;
+            addBeamBothSides(grid,x+1,y+1);
+            addBeamBothSides(grid,x-1,y+1);
         }
     }
     void partOne(){
         grid=getGrid(Path);
         while(!isFinalRowBeamed()){
-            printArray();
-            addBeam(width/2,1);
+            printArray(grid);
+            addBeamBothSides(grid,width/2,1);
         }
-        printArray();
+        printArray(grid);
         System.out.println("res:"+cnt);
     }
     void partTwo(){
-
+        grid=getGrid(Path);
+        while(!isFinalRowBeamed()){
+            printArray(grid);
+            addQuantumBeam(grid,width/2,1);
+        }
+        System.out.println("res:"+cnt);
     }
 }
